@@ -1,0 +1,240 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-body: 'Noto Sans Arabic', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-warm: var(--warm);
+  --color-border: var(--border);
+  --color-border-active: var(--border-active);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-ink: var(--ink);
+  --color-ink-dim: var(--ink-dim);
+  --color-glow: var(--glow);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Bold dark-first palette — electric cyan + burnt orange */
+  --background: oklch(0.13 0.02 260);          /* #080B12-ish */
+  --foreground: oklch(0.97 0.01 250);
+  --surface:    oklch(0.17 0.025 260);          /* card bg */
+  --elevated:   oklch(0.21 0.03 262);
+  --ink:        oklch(0.97 0.01 250);
+  --ink-dim:    oklch(0.62 0.025 252);
+
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+
+  --primary: oklch(0.86 0.16 215);              /* electric cyan #00E5FF */
+  --primary-foreground: oklch(0.13 0.02 260);
+  --secondary: oklch(0.21 0.03 262);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(0.21 0.03 262);
+  --muted-foreground: var(--ink-dim);
+  --accent: oklch(0.86 0.16 215);
+  --accent-foreground: oklch(0.13 0.02 260);
+  --warm: oklch(0.74 0.18 45);                  /* burnt orange #FF6B35 */
+
+  --border:        color-mix(in oklab, var(--primary) 12%, transparent);
+  --border-active: color-mix(in oklab, var(--primary) 40%, transparent);
+  --ring: var(--primary);
+  --glow: oklch(0.86 0.16 215 / 0.45);
+
+  --gradient-accent: linear-gradient(90deg, oklch(0.86 0.16 215), oklch(0.65 0.18 240));
+  --gradient-warm:   linear-gradient(90deg, oklch(0.74 0.18 45), oklch(0.82 0.17 70));
+  --gradient-hero:   linear-gradient(135deg, oklch(0.13 0.02 260) 0%, oklch(0.18 0.04 262) 50%, oklch(0.13 0.02 260) 100%);
+
+  --shadow-glow: 0 0 60px -10px var(--glow);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { direction: rtl; color-scheme: dark; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(1200px 600px at 80% -10%, oklch(0.86 0.16 215 / 0.08), transparent 60%),
+      radial-gradient(900px 500px at 0% 110%, oklch(0.74 0.18 45 / 0.06), transparent 60%);
+  }
+  h1, h2, h3, h4, .font-display { font-family: var(--font-display); letter-spacing: -0.01em; }
+  .font-mono { font-family: var(--font-mono); }
+  ::selection { background: var(--primary); color: var(--primary-foreground); }
+}
+
+@layer utilities {
+  .bg-gradient-accent { background-image: var(--gradient-accent); }
+  .bg-gradient-warm { background-image: var(--gradient-warm); }
+  .bg-gradient-hero { background-image: var(--gradient-hero); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .text-gradient {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .text-gradient-warm {
+    background: var(--gradient-warm);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .glass-nav {
+    backdrop-filter: blur(20px) saturate(160%);
+    background: oklch(0.13 0.02 260 / 0.78);
+    border-bottom: 1px solid var(--border);
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(oklch(0.86 0.16 215 / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(0.86 0.16 215 / 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+  }
+  .noise {
+    position: relative;
+  }
+  .noise::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.035;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.7'/></svg>");
+    mix-blend-mode: overlay;
+  }
+  .card-surface {
+    background: linear-gradient(180deg, oklch(0.18 0.03 262), oklch(0.15 0.025 260));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .card-glow:hover {
+    border-color: var(--border-active);
+    box-shadow: 0 0 0 1px var(--border-active), 0 20px 60px -25px var(--glow);
+  }
+  .label-mono {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  .giant-num {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--primary);
+    opacity: 0.05;
+    line-height: 0.8;
+    pointer-events: none;
+    user-select: none;
+  }
+  .stripe-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-active), transparent);
+  }
+}
+
+/* Perspective grid (cover) */
+.perspective-grid {
+  position: absolute; inset: 0; overflow: hidden;
+  perspective: 600px;
+  mask-image: linear-gradient(180deg, transparent, black 30%, black 70%, transparent);
+}
+.perspective-grid::before {
+  content: ""; position: absolute; left: -50%; right: -50%; bottom: -10%; height: 200%;
+  background-image:
+    linear-gradient(oklch(0.86 0.16 215 / 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.86 0.16 215 / 0.18) 1px, transparent 1px);
+  background-size: 60px 60px;
+  transform: rotateX(65deg);
+  animation: grid-scroll 18s linear infinite;
+}
+@keyframes grid-scroll {
+  0% { transform: rotateX(65deg) translateY(0); }
+  100% { transform: rotateX(65deg) translateY(60px); }
+}
+
+/* Pipeline flow */
+@keyframes flow-dash {
+  to { stroke-dashoffset: -40; }
+}
+.pipeline-line {
+  stroke: var(--primary);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 8;
+  animation: flow-dash 1.4s linear infinite;
+  opacity: 0.7;
+  fill: none;
+}
+
+/* Pulse glow */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 var(--glow); }
+  50% { box-shadow: 0 0 28px 6px var(--glow); }
+}
+.animate-pulse-glow { animation: pulse-glow 2.6s ease-in-out infinite; }
+
+/* Typewriter caret */
+@keyframes caret-blink { 50% { opacity: 0; } }
+.caret::after { content: "▍"; margin-inline-start: 4px; color: var(--primary); animation: caret-blink 1s step-end infinite; }
+
+/* Scroll indicator */
+@keyframes scroll-dot {
+  0% { transform: translateY(0); opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(36px); opacity: 0; }
+}
+.scroll-dot { animation: scroll-dot 1.8s ease-in-out infinite; }
+
+/* Presentation mode */
+.presentation-mode { overflow: hidden; }
+.presentation-mode main {
+  height: 100vh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+}
+.presentation-mode main::-webkit-scrollbar { display: none; }
+.presentation-mode section.snap {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  min-height: 100vh;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+  overflow: hidden;
+}
+.presentation-mode .nav-hide { display: none !important; }
+
+/* Diagonal accent stripe */
+.diag-stripe {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+}
+.diag-stripe::before {
+  content: ""; position: absolute; left: -10%; right: -10%; top: 50%;
+  height: 80px; transform: rotate(-6deg) translateY(-50%);
+  background: linear-gradient(90deg, transparent, oklch(0.86 0.16 215 / 0.12), transparent);
+}
